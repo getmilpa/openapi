@@ -1,0 +1,68 @@
+{
+    "name": "milpa/openapi",
+    "description": "OpenAPI 3.1 and JSON Schema synthesizer with contract drift detection from explicitly exposed Milpa Operations and Routes — zero second registry, zero auto-publishing.",
+    "keywords": [
+        "php",
+        "milpa",
+        "framework",
+        "openapi",
+        "json-schema",
+        "api",
+        "contracts",
+        "capability"
+    ],
+    "type": "milpa-capability",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/getmilpa/openapi",
+    "authors": [
+        {
+            "name": "Rodrigo Vicente - TeamX Agency",
+            "homepage": "https://x.com/rodrigoteamx"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "milpa/command": ">=0.31 <1.0",
+        "milpa/http": ">=0.5 <1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "milpa/core": ">=0.15 <1.0",
+        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Milpa\\OpenApi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Milpa\\OpenApi\\Tests\\": "tests/",
+            "Milpa\\Docs\\": "vendor/milpa/core/tools/gen-docs/"
+        }
+    },
+    "extra": {
+        "milpa": {
+            "capability": {
+                "id": "openapi",
+                "title": "OpenAPI 3.1 and JSON Schema synthesizer with drift checks over explicitly exposed Milpa Operations and Routes",
+                "unlocks": [
+                    "Milpa\\OpenApi\\OpenApiSynthesizer",
+                    "Milpa\\OpenApi\\OpenApiDocument",
+                    "Milpa\\OpenApi\\OpenApiInfo",
+                    "Milpa\\OpenApi\\DriftChecker",
+                    "Milpa\\OpenApi\\DriftReport"
+                ],
+                "provides": [
+                    "api.openapi-spec"
+                ],
+                "briefing": "Composer library milpa/openapi is installed and autoloaded (do NOT add to plugin requires; no contract reads needed). Synthesize OpenAPI 3.1 directly from explicitly exposed Operations and Routes (never auto-publishes unexposed operations): $doc = (new Milpa\\OpenApi\\OpenApiSynthesizer(new Milpa\\OpenApi\\OpenApiInfo('<title>', '<version>')))->synthesize($exposedOperations, $routes); export with $doc->toArray() or $doc->toJson(). Detect spec or response drift with $checker = new Milpa\\OpenApi\\DriftChecker(): $checker->check($doc, $exposedOperations, $routes)->ok() and $checker->validateResponse($doc, '<path>', '<method>', 200, $payload)->ok().",
+                "contracts": {
+                    "api.openapi-spec": "Milpa\\OpenApi\\OpenApiSynthesizer"
+                }
+            }
+        }
+    }
+}
