@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/getmilpa/openapi/compare/v0.1.1...v0.1.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **openapi:** respect explicit HTTP methods and success statuses ([#4](https://github.com/getmilpa/openapi/issues/4)) ([3d3c771](https://github.com/getmilpa/openapi/commit/3d3c77153eb05b04b9b2e974af49a68425a42876))
+
 ## [0.1.1](https://github.com/getmilpa/openapi/compare/v0.1.0...v0.1.1) (2026-12-15)
 
 
