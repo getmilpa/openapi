@@ -17,7 +17,9 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-API%20reference-blue.svg)](https://getmilpa.github.io/openapi/)
 
-`milpa/openapi` generates an OpenAPI 3.1.0 document directly from the same `Operation` and `Route` objects Milpa executes at runtime — matching `HttpProjector`'s exact method and path derivation (`GET` for read-only, `POST` for mutating, `:` → `/`, `_` → `-`), `inputSchema`/`outputSchema`, `scopes`/`permission`, and `EffectProfile`. Operations that do not support the `http` surface or are not explicitly exposed never appear in the spec.
+`milpa/openapi` generates an OpenAPI 3.1.0 document from the `Operation` and `Route` objects Milpa executes at runtime. It uses the same path derivation as `HttpProjector` (`:` → `/`, `_` → `-`), `inputSchema`/`outputSchema`, `scopes`/`permission`, and `EffectProfile`. Only explicitly exposed operations that support the `http` surface appear in the spec.
+
+Operations can share a path by declaring different `httpMethod` values (`GET`, `POST`, `PUT`, `PATCH` or `DELETE`). If the method is omitted or the installed `milpa/command` predates 0.32, reads default to `GET` and mutations to `POST`. A successful mutating `POST` returns `201`. All other successful operations return `200`.
 
 ## Install
 
