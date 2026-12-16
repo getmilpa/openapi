@@ -160,6 +160,66 @@ final class OpenApiSynthesizerTest extends TestCase
         self::assertStringNotContainsString("\n", $doc->toJson(false));
     }
 
+    public function testExplicitMethodsShareAPathWithoutOverwritingOperations(): void
+    {
+        if (!property_exists(Operation::class, 'httpMethod')) {
+            self::markTestSkipped('Explicit HTTP methods require milpa/command 0.32 or later.');
+        }
+
+        $record = static fn (string $name, mixed ...$options): Operation => new Operation(
+            $name,
+            'Access records.',
+            static fn (): array => ['ok' => true],
+            ...$options,
+        );
+        $path = '/records/{id}';
+        $operations = [];
+        $methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
+        foreach ($methods as $method) {
+            $operations[] = $record(
+                name: 'records:' . strtolower($method),
+                inputSchema: [
+                    'type' => 'object',
+                    'required' => ['id', 'label'],
+                    'properties' => ['id' => ['type' => 'integer'], 'label' => ['type' => 'string']],
+                ],
+                mutating: $method !== 'GET',
+                path: $path,
+                httpMethod: $method,
+            );
+        }
+        $operations[] = $record(
+            name: 'records:search',
+            mutating: false,
+            httpMethod: 'POST',
+        );
+
+        $doc = (new OpenApiSynthesizer(new OpenApiInfo('Records')))->synthesize(
+            $operations,
+            [new Route($path, HttpMethod::PATCH, 'duplicate.ignored')],
+        );
+        foreach ($methods as $method) {
+            $spec = $doc->operationAt($path, strtolower($method));
+            self::assertNotNull($spec, $method);
+            self::assertSame('records:' . strtolower($method), $spec['operationId']);
+            self::assertArrayHasKey($method === 'POST' ? '201' : '200', $spec['responses']);
+            self::assertArrayNotHasKey($method === 'POST' ? '200' : '201', $spec['responses']);
+            self::assertSame('id', $spec['parameters'][0]['name']);
+            if ($method === 'GET') {
+                self::assertSame('query', $spec['parameters'][1]['in']);
+                self::assertArrayNotHasKey('requestBody', $spec);
+            } else {
+                self::assertCount(1, $spec['parameters']);
+                self::assertSame(['label'], $spec['requestBody']['content']['application/json']['schema']['required']);
+            }
+        }
+
+        $search = $doc->operationAt('/records/search', 'post');
+        self::assertNotNull($search);
+        self::assertArrayHasKey('200', $search['responses']);
+        self::assertFalse($doc->hasOperation('/records/search', 'get'));
+    }
+
     public function testOmitsSecuritySchemesWhenNoExposedOperationRequiresAuth(): void
     {
         $publicOp = new Operation(

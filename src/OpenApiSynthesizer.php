@@ -51,7 +51,8 @@ final readonly class OpenApiSynthesizer
                 continue;
             }
 
-            $method = $operation->mutating ? 'post' : 'get';
+            // milpa/command 0.31 has no httpMethod. Keep the same defaults as HttpProjector.
+            $method = strtolower($operation->httpMethod ?? ($operation->mutating ? 'POST' : 'GET'));
             $path = self::derivePath($operation);
             $opSpec = $this->buildOperationSpec($operation, $path, $method);
 
@@ -172,7 +173,7 @@ final readonly class OpenApiSynthesizer
             }
         }
 
-        $successStatus = $operation->mutating ? '201' : '200';
+        $successStatus = $operation->mutating && $method === 'post' ? '201' : '200';
         $successSchema = $operation->outputSchema ?? [
             'type' => 'object',
             'properties' => [
