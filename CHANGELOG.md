@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/getmilpa/openapi/compare/v0.1.2...v0.2.0) (2026-12-17)
+
+
+### Features
+
+* add native openapi:export and openapi:check operations ([#6](https://github.com/getmilpa/openapi/issues/6)) ([37e67df](https://github.com/getmilpa/openapi/commit/37e67dfbe67a5bad27061ef133780b0612944d53))
+
 ## [0.1.2](https://github.com/getmilpa/openapi/compare/v0.1.1...v0.1.2) (2026-12-16)
 
 
