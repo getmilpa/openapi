@@ -22,8 +22,9 @@
     ],
     "require": {
         "php": ">=8.3",
-        "milpa/command": ">=0.31 <1.0",
-        "milpa/http": ">=0.5 <1.0"
+        "milpa/command": ">=0.32 <1.0",
+        "milpa/http": ">=0.5 <1.0",
+        "psr/container": "^2.0"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.75",
@@ -52,16 +53,23 @@
                     "Milpa\\OpenApi\\OpenApiSynthesizer",
                     "Milpa\\OpenApi\\OpenApiDocument",
                     "Milpa\\OpenApi\\OpenApiInfo",
+                    "Milpa\\OpenApi\\OpenApiSourceInterface",
+                    "Milpa\\OpenApi\\Operations\\OpenApiOperations",
                     "Milpa\\OpenApi\\DriftChecker",
-                    "Milpa\\OpenApi\\DriftReport"
+                    "Milpa\\OpenApi\\DriftReport",
+                    "openapi:export",
+                    "openapi:check"
                 ],
                 "provides": [
                     "api.openapi-spec"
                 ],
-                "briefing": "Composer library milpa/openapi is installed and autoloaded (do NOT add to plugin requires; no contract reads needed). Synthesize OpenAPI 3.1 directly from explicitly exposed Operations and Routes (never auto-publishes unexposed operations): build Operation instances from #[Operation] classes via Milpa\\Command\\Declaration\\DeclaredOperation::from(Op::class, static fn (string $id): object => $container->get($id)), then $doc = (new Milpa\\OpenApi\\OpenApiSynthesizer(new Milpa\\OpenApi\\OpenApiInfo('<title>', '<version>')))->synthesize($exposedOperations, $routes); export with $doc->toArray() or $doc->toJson(). Detect spec or response drift with $checker = new Milpa\\OpenApi\\DriftChecker(): $checker->check($doc, $exposedOperations, $routes)->ok() and $checker->validateResponse($doc, '<path>', '<method>', 200, $payload)->ok().",
+                "briefing": "Composer library milpa/openapi is installed and autoloaded (do NOT add to plugin requires; no contract reads needed). Synthesize OpenAPI 3.1 directly from explicitly exposed Operations and Routes (never auto-publishes unexposed operations): build Operation instances from #[Operation] classes via Milpa\\Command\\Declaration\\DeclaredOperation::from(Op::class, static fn (string $id): object => $container->get($id)), then $doc = (new Milpa\\OpenApi\\OpenApiSynthesizer(new Milpa\\OpenApi\\OpenApiInfo('<title>', '<version>')))->synthesize($exposedOperations, $routes); export with $doc->toArray() or $doc->toJson(). Register Milpa\\OpenApi\\OpenApiSourceInterface in DI to drive the native CLI/TUI/MCP operations openapi:export and openapi:check --baseline=docs/openapi.json. Detect spec or response drift programmatically with $checker = new Milpa\\OpenApi\\DriftChecker(): $checker->check($doc, $exposedOperations, $routes)->ok() and $checker->validateResponse($doc, '<path>', '<method>', 200, $payload)->ok().",
                 "contracts": {
                     "api.openapi-spec": "Milpa\\OpenApi\\OpenApiSynthesizer"
-                }
+                },
+                "operations": [
+                    "Milpa\\OpenApi\\Operations\\OpenApiOperations"
+                ]
             }
         }
     }
