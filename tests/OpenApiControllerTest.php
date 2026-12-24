@@ -67,8 +67,9 @@ final class OpenApiControllerTest extends TestCase
         self::assertSame('/openapi.json', $defaultRoute->path);
         self::assertSame([HttpMethod::GET], $defaultRoute->methods);
         self::assertSame('openapi.spec', $defaultRoute->name);
-        self::assertSame(OpenApiController::class, $defaultRoute->handler?->controller);
-        self::assertSame('show', $defaultRoute->handler?->method);
+        self::assertNotNull($defaultRoute->handler);
+        self::assertSame(OpenApiController::class, $defaultRoute->handler->controller);
+        self::assertSame('show', $defaultRoute->handler->method);
 
         $customRoute = OpenApiController::route('/docs/openapi.json/', 'custom.openapi');
         self::assertSame('/docs/openapi.json', $customRoute->path);
