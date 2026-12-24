@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/getmilpa/openapi/compare/v0.2.1...v0.3.0) (2026-12-24)
+
+
+### Features
+
+* **http:** add opt-in OpenApiController for serving GET /openapi.json ([#12](https://github.com/getmilpa/openapi/issues/12)) ([14c214e](https://github.com/getmilpa/openapi/commit/14c214e60d8db8337fa2a5589c2c37a4b3d58055))
+
 ## [0.2.1](https://github.com/getmilpa/openapi/compare/v0.2.0...v0.2.1) (2026-12-19)
 
 ### Bug Fixes
