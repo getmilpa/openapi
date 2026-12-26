@@ -109,7 +109,7 @@ final readonly class OpenApiOperations implements CommandProvider
             'openapi' => \is_string($spec['openapi'] ?? null) ? $spec['openapi'] : '3.1.0',
             'pathCount' => \count($paths),
             'operationCount' => $operationCount,
-            'document' => $spec,
+            'document' => $document->jsonSerialize(),
             'json' => $document->toJson($pretty),
         ];
     }
