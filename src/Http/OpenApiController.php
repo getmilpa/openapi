@@ -62,7 +62,7 @@ final readonly class OpenApiController
 
         return JsonResponse::of(
             $this->responses,
-            $document->toArray(),
+            $document,
             200,
             ['Cache-Control' => 'no-store'],
         );
