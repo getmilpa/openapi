@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/getmilpa/openapi/compare/v0.3.0...v0.3.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* encode empty OpenAPI maps and schemas as objects ([#16](https://github.com/getmilpa/openapi/issues/16)) ([9f83108](https://github.com/getmilpa/openapi/commit/9f83108b33de10a7fba8fb1acff1e45f89219546))
+
 ## [0.3.0](https://github.com/getmilpa/openapi/compare/v0.2.1...v0.3.0) (2026-12-24)
 
 
